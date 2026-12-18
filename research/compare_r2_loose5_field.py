@@ -5,7 +5,7 @@ import gzip
 import json
 from pathlib import Path
 
-INPUT = Path("data/hands-first-1000.jsonl.gz")
+INPUT = Path(__file__).resolve().parents[1] / "data" / "hands-first-1000.jsonl.gz"
 
 
 def add(bucket, key, delta):

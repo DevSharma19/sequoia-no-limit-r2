@@ -11,8 +11,9 @@ from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import StandardScaler
 
 
-ROOT = Path(__file__).resolve().parent
-data = json.loads((ROOT / "practice8_profiles.json").read_text(encoding="utf-8"))
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = Path(__file__).resolve().parent / "results"
+data = json.loads((ROOT / "data" / "practice8_profiles.json").read_text(encoding="utf-8"))
 profiles = [
     p for p in data["profiles"]
     if p["entry_id"] != data["hero_id"] and p["dealt"] >= 1000
@@ -78,8 +79,17 @@ output = {
     "silhouette": quality,
     "types": types,
 }
-(ROOT / "practice8_opponent_types.json").write_text(
+# The full output names real teams, so it stays in the git-ignored data/ folder.
+(ROOT / "data" / "practice8_opponent_types.json").write_text(
     json.dumps(output, indent=2), encoding="utf-8"
+)
+# The published copy keeps only aggregate cluster statistics.
+public = {**output, "types": [
+    {key: value for key, value in item.items() if key not in ("examples", "member_ids")}
+    for item in types
+]}
+(RESULTS / "practice8_opponent_types.json").write_text(
+    json.dumps(public, indent=2), encoding="utf-8"
 )
 print("chosen", k, "silhouette", round(quality, 3))
 for item in output["candidate_k"]:

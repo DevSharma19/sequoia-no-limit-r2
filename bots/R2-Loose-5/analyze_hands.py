@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import verify_policy as policy
 
 
-PATH = Path("data/hands-first-1000.jsonl.gz")
+PATH = Path(__file__).resolve().parents[2] / "data" / "hands-first-1000.jsonl.gz"
 agent = policy.agent
 PRE = {"blind", "ante", "fold", "check", "call", "raise"}
 stats = collections.Counter()

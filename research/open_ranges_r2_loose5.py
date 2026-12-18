@@ -6,11 +6,11 @@ import json
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "R2-Loose-5"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bots" / "R2-Loose-5"))
 import verify_policy as policy
 
 agent = policy.agent
-INPUT = Path("data/hands-first-1000.jsonl.gz")
+INPUT = Path(__file__).resolve().parents[1] / "data" / "hands-first-1000.jsonl.gz"
 CANDIDATES = (0.48, 0.49, 0.50, 0.51, 0.52, 0.53, 0.54, 0.55, 0.56, 0.58, 0.60)
 for target in CANDIDATES:
     for opponents in range(1, 8):

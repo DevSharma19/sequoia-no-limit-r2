@@ -13,9 +13,9 @@ import statistics
 import sys
 
 
-ROOT = Path(__file__).resolve().parent
-SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "hands-269048db-2496-4520-a286-5619ab124128.jsonl.gz"
-DEST = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "practice8_profiles.json"
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "practice8-hands.jsonl.gz"
+DEST = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "data" / "practice8_profiles.json"
 
 
 def pct(num: float, den: float) -> float:

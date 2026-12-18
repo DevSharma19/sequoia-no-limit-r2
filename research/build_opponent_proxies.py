@@ -15,9 +15,9 @@ import shutil
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "R2-Loose-7"
-OUTPUT = ROOT / "outputs" / "opponent_proxies"
-TYPES = json.loads((ROOT / "outputs" / "practice8_opponent_types.json").read_text())
+BASE = ROOT / "bots" / "R2-Loose-7"
+OUTPUT = ROOT / "research" / "opponent_proxies"
+TYPES = json.loads((ROOT / "research" / "results" / "practice8_opponent_types.json").read_text())
 
 source = (BASE / "agent.py").read_text(encoding="utf-8")
 tree = ast.parse(source)

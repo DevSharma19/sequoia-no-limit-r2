@@ -6,11 +6,11 @@ import json
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "R2-Loose-5"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bots" / "R2-Loose-5"))
 import verify_policy as policy
 
 agent = policy.agent
-INPUT = Path("data/hands-first-1000.jsonl.gz")
+INPUT = Path(__file__).resolve().parents[1] / "data" / "hands-first-1000.jsonl.gz"
 first_in = defaultdict(Counter)
 shoves = defaultdict(Counter)
 hero_premium = defaultdict(Counter)

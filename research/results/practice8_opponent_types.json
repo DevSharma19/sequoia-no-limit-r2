@@ -1,0 +1,85 @@
+{
+  "source": "hands-269048db-2496-4520-a286-5619ab124128.jsonl.gz",
+  "team_count": 111,
+  "features": [
+    "vpip",
+    "pfr",
+    "open",
+    "call_raise",
+    "short_open",
+    "post_bet",
+    "post_call_facing",
+    "bet_fraction_median"
+  ],
+  "candidate_k": [
+    {
+      "k": 3,
+      "silhouette": 0.205,
+      "smallest_cluster": 15
+    },
+    {
+      "k": 4,
+      "silhouette": 0.1837,
+      "smallest_cluster": 5
+    },
+    {
+      "k": 5,
+      "silhouette": 0.163,
+      "smallest_cluster": 5
+    },
+    {
+      "k": 6,
+      "silhouette": 0.1458,
+      "smallest_cluster": 5
+    }
+  ],
+  "chosen_k": 3,
+  "silhouette": 0.20497075951976776,
+  "types": [
+    {
+      "cluster": 0,
+      "teams": 66,
+      "dealt": 3986566,
+      "median": {
+        "vpip": 0.2913685441633381,
+        "pfr": 0.24912903152775534,
+        "open": 0.35927673942983496,
+        "call_raise": 0.06635873108548249,
+        "short_open": 0.5333831574638725,
+        "post_bet": 0.6241558243076462,
+        "post_call_facing": 0.5642833228093748,
+        "bet_fraction_median": 0.5
+      }
+    },
+    {
+      "cluster": 1,
+      "teams": 15,
+      "dealt": 909097,
+      "median": {
+        "vpip": 0.20322112021808922,
+        "pfr": 0.08085532432239148,
+        "open": 0.08402160101651843,
+        "call_raise": 0.09333842336323726,
+        "short_open": 0.10395391463733962,
+        "post_bet": 0.2839797639123103,
+        "post_call_facing": 0.6916336913510458,
+        "bet_fraction_median": 0.5
+      }
+    },
+    {
+      "cluster": 2,
+      "teams": 30,
+      "dealt": 1821268,
+      "median": {
+        "vpip": 0.25411894987024275,
+        "pfr": 0.18671327477097713,
+        "open": 0.3001512270376001,
+        "call_raise": 0.1313775971433927,
+        "short_open": 0.4231756882350167,
+        "post_bet": 0.5066606470752658,
+        "post_call_facing": 0.5576497305566468,
+        "bet_fraction_median": 0.6291666666666667
+      }
+    }
+  ]
+}

@@ -10,8 +10,8 @@ import shutil
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "R2-Loose-7"
-OUTPUT = ROOT / "outputs" / "v8_candidates"
+BASE = ROOT / "bots" / "R2-Loose-7"
+OUTPUT = ROOT / "research" / "candidates" / "v8_candidates"
 source = (BASE / "agent.py").read_text(encoding="utf-8")
 tree = ast.parse(source)
 node = next(

@@ -26,7 +26,7 @@ Each version is one self-contained `agent.py` with a `preflop_table.json` lookup
 | [`R2-Loose-5`](bots/R2-Loose-5) | **Looser opening ranges** after reviewing hand histories. Call and 3-bet cutoffs also scale with the number of opponents. Adds a first-in check that ignores posted blinds. |
 | [`R2-Loose-6`](bots/R2-Loose-6) | **Opening ranges by position** at 6+ handed tables. Postflop play is more careful: extra margin for large bets, river bets, and raises on our bets. Value bets come in two sizes. |
 | [`R2-Loose-7`](bots/R2-Loose-7) | Requires more equity to call on later streets after earlier calls. Shove/fold uses equity floors by players remaining, fold probabilities by player count, and a discount when an open gets called. |
-| [`R2-Loose-8`](bots/R2-Loose-8) | Parameters picked from a **simulation sweep against modeled opponent types** (see `research/`): open cutoffs for each table size, wider small-blind range. |
+| [`R2-Loose-8`](bots/R2-Loose-8) | Won a **matched-seed simulation sweep against opponent proxies modeled from the field** (see [`research/`](research)). Adds separate open cutoffs for 3-, 4- and 5-handed tables and a wider small-blind range. |
 | [`R2-Loose-9`](bots/R2-Loose-9) | Final version: one more small-blind adjustment (0.47 → 0.46), chosen from the v9 candidate sweep. |
 
 Some version folders also include the support tools I wrote for them:
@@ -35,17 +35,17 @@ Some version folders also include the support tools I wrote for them:
 - `analyze_hands.py`: summarizes a gzipped tournament hand history.
 - `benchmark.py`: measures how long the equity code takes.
 
-## Research pipeline (`research/`)
+## Research pipeline ([`research/`](research))
 
-I used this data-driven process to tune the later versions:
+I used this data-driven process to tune the later versions. The [research README](research/README.md) explains it in detail, with the cluster stats and calibration results.
 
 1. **Profile the field.** `profile_practice8.py` and `compare_practice8_field.py` measure each team's VPIP, PFR, open, call and postflop betting rates from a practice tournament's hand history.
-2. **Cluster opponents.** `cluster_practice8.py` groups teams into archetypes and records the median stats for each group.
-3. **Build opponent proxies.** `build_opponent_proxies.py` makes simulated bots (`tight_passive`, `balanced_caller`, `wide_aggressive`) tuned to match those medians. See `opponent_proxies/*/proxy.json`.
+2. **Cluster opponents.** `cluster_practice8.py` runs K-Means, chosen by silhouette score, to group 111 teams into 3 archetypes, and records the median stats for each group.
+3. **Build and calibrate opponent proxies.** `build_opponent_proxies.py` makes simulated bots (`wide_aggressive`, `balanced_caller`, `tight_passive`) tuned to match those medians. Three calibration runs (`results/proxy_calibration*_profiles.json`) compare the proxies' measured stats with the targets.
 4. **Sweep candidates.** `build_v8_candidates.py` creates controlled parameter changes (`candidates/`), and `run_v8_sweep.py` runs local tournaments with matched seeds against the proxies.
-5. **Audit results.** `audit_practice8_preflop.py`, `analyze_r2_loose5.py`, `open_ranges_r2_loose5.py` and `shallow_r2_loose5.py` check how R2 played compared with the field.
+5. **Audit results.** `audit_practice8_preflop.py` ([output](research/results/audit_practice8_preflop.txt)), `analyze_r2_loose5.py`, `open_ranges_r2_loose5.py` and `shallow_r2_loose5.py` check how R2 played compared with the field.
 
-The raw tournament hand histories are not included because they are large and contain other teams' play. Scripts that read them expect a file under `data/`.
+The raw tournament hand histories are not included because they are large and contain other teams' play. Scripts that read them expect files in the git-ignored `data/` folder; the research README lists which files.
 
 ## Running
 
