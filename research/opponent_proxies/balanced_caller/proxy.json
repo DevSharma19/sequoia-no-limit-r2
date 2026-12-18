@@ -1,0 +1,44 @@
+{
+  "cluster": 2,
+  "target_medians": {
+    "vpip": 0.25411894987024275,
+    "pfr": 0.18671327477097713,
+    "open": 0.3001512270376001,
+    "call_raise": 0.1313775971433927,
+    "short_open": 0.4231756882350167,
+    "post_bet": 0.5066606470752658,
+    "post_call_facing": 0.5576497305566468,
+    "bet_fraction_median": 0.6291666666666667
+  },
+  "parameters": {
+    "name": "balanced_caller",
+    "six_plus": {
+      "early": 0.58,
+      "middle": 0.55,
+      "late": 0.53,
+      "button": 0.51,
+      "small_blind": 0.49,
+      "big_blind": 0.51
+    },
+    "open_4_5": 0.5,
+    "open_3": 0.49,
+    "short": {
+      "8": 0.53,
+      "7": 0.52,
+      "6": 0.52,
+      "5": 0.5,
+      "4": 0.5,
+      "3": 0.49
+    },
+    "call_equity": 0.56,
+    "three_bet_equity": 0.68,
+    "hu_penalty": 0.15,
+    "multi_penalty": 0.19,
+    "hu_realization": 0.82,
+    "multi_realization": 0.72,
+    "hu_value": 0.66,
+    "multi_value": 0.74,
+    "bluff": 0.38,
+    "standard_bet": 0.63
+  }
+}

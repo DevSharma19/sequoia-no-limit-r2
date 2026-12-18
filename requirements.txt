@@ -1,0 +1,2 @@
+eval7
+# poker_agent_sdk is supplied by the No Limit 2026 tournament starter kit (not on PyPI)
